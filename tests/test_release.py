@@ -12,9 +12,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = ROOT / "scripts" / "build_release.py"
+RELEASE_WORKFLOW = ROOT / ".github" / "workflows" / "release.yml"
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_tag_release_is_created_as_draft_prerelease(self) -> None:
+        workflow = RELEASE_WORKFLOW.read_text(encoding="utf-8")
+        release_command = next(
+            line.strip()
+            for line in workflow.splitlines()
+            if "gh release create" in line
+        )
+        self.assertIn("--draft", release_command)
+        self.assertIn("--prerelease", release_command)
+
     def test_release_gate_requires_license(self) -> None:
         if (ROOT / "LICENSE").exists():
             self.skipTest("license selected; full archive tests run in release CI")

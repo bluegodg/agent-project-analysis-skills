@@ -36,6 +36,7 @@ GIT_TIMEOUT_SECONDS = 30
 MAX_REPORT_BYTES = 25 * 1024 * 1024
 MAX_LEDGER_OBJECTS_PER_KIND = 50_000
 MAX_GIT_BLOB_BYTES = 20 * 1024 * 1024
+MAX_JSON_NESTING_DEPTH = 256
 
 V1_REQUIRED_LEDGER_ARRAYS = (
     "snapshots",
@@ -555,6 +556,41 @@ def reject_json_constant(value: str) -> None:
     raise ValueError(f"non-finite JSON number is not allowed: {value}")
 
 
+def enforce_json_nesting_limit(value: str) -> None:
+    """Reject excessive container nesting without relying on CPython internals.
+
+    ``json.loads`` has used different recursion limits and parsing strategies
+    across Python versions.  Count object/array delimiters before decoding so
+    the report contract has one deterministic limit everywhere.  Delimiters in
+    JSON strings do not affect structure, including after an escaped quote.
+    """
+
+    depth = 0
+    in_string = False
+    escaped = False
+    for character in value:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                in_string = False
+            continue
+
+        if character == '"':
+            in_string = True
+        elif character in "[{":
+            depth += 1
+            if depth > MAX_JSON_NESTING_DEPTH:
+                raise ValueError(
+                    "JSON container nesting exceeds the safety limit of "
+                    f"{MAX_JSON_NESTING_DEPTH}"
+                )
+        elif character in "]}":
+            depth -= 1
+
+
 def extract_ledger(text: str, path: Path, reporter: Reporter) -> dict[str, Any]:
     detected: list[tuple[int, str, str]] = []
     malformed_versions: list[int] = []
@@ -592,6 +628,7 @@ def extract_ledger(text: str, path: Path, reporter: Reporter) -> dict[str, Any]:
         reporter.hard("LED003", "Ledger sentinel block must contain exactly one json fence", str(path))
         return {}
     try:
+        enforce_json_nesting_limit(matches[0])
         ledger = json.loads(
             matches[0],
             object_pairs_hook=strict_json_object,

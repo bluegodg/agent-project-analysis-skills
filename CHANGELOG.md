@@ -10,7 +10,9 @@ All notable changes to this project will be documented here.
 - Add bounded `FND-*` correctness findings and legacy-package normalization.
 - Add adversarial checks for permission ordering, retry idempotency, error propagation, loop bounds, cancellation, and test-oracle conflicts.
 - Harden V2 SourceRef, scope, redaction, Finding evidence, and human-visible A/B projection validation.
+- Enforce one deterministic 256-level Ledger JSON nesting limit in both Skills instead of relying on interpreter-specific recursion behavior.
 - Require trusted source roots when revalidating redacted V2 packages for comparison.
 - Add repository checks, installation helpers, CI, and public contribution/security documentation.
 - Use one exact package manifest for repository checks, installers, and reproducible release archives.
 - Pass a blind synthetic forward run that found all five planted defects plus an additional cancellation-order defect without executing the target.
+- Create release-candidate tags as draft GitHub pre-releases before publishing their verified assets.

@@ -23,6 +23,7 @@ SENTINELS = {
     ),
 }
 MAX_INDEX_BYTES = 25 * 1024 * 1024
+MAX_JSON_DEPTH = 256
 VALIDATOR_TIMEOUT_SECONDS = 180
 COMPLETED_REVIEW_STATUSES = {"completed-static", "completed-runtime-assisted"}
 
@@ -37,6 +38,32 @@ def sha256_file(path: Path) -> str:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def reject_excessive_json_depth(payload: str, max_depth: int = MAX_JSON_DEPTH) -> None:
+    """Reject structural JSON nesting above max_depth without counting string contents."""
+    depth = 0
+    in_string = False
+    escaped = False
+    for character in payload:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                in_string = False
+            continue
+        if character == '"':
+            in_string = True
+        elif character in "[{":
+            depth += 1
+            if depth > max_depth:
+                raise PackageError(
+                    f"Ledger JSON exceeds the maximum nesting depth of {max_depth}"
+                )
+        elif character in "]}":
+            depth -= 1
 
 
 def extract_ledger(text: str) -> tuple[int, dict[str, Any]]:
@@ -59,9 +86,11 @@ def extract_ledger(text: str) -> tuple[int, dict[str, Any]]:
     payload_end = segment.find("\n```", payload_start + 1)
     if payload_start < 0 or payload_end < 0 or segment.find("```json", fence_start + 1) >= 0:
         raise PackageError("Ledger sentinel block must contain exactly one JSON fence")
+    payload = segment[payload_start + 1 : payload_end]
+    reject_excessive_json_depth(payload)
     try:
-        ledger = json.loads(segment[payload_start + 1 : payload_end])
-    except json.JSONDecodeError as exc:
+        ledger = json.loads(payload)
+    except (json.JSONDecodeError, RecursionError) as exc:
         raise PackageError(f"invalid Ledger JSON: {exc}") from exc
     if not isinstance(ledger, dict) or ledger.get("schema_version") != version:
         raise PackageError(f"Ledger sentinel V{version} does not match schema_version")

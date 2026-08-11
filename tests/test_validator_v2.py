@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -235,11 +236,24 @@ class LedgerSentinelTests(unittest.TestCase):
 
     def test_excessive_json_nesting_becomes_a_ledger_hard_failure(self):
         begin, end = validator.LEDGER_SENTINELS[2]
-        nested = "[" * 1500 + "0" + "]" * 1500
+        nested = "[" * validator.MAX_JSON_NESTING_DEPTH + "0" + "]" * validator.MAX_JSON_NESTING_DEPTH
         text = f'{begin}\n```json\n{{"schema_version":2,"x":{nested}}}\n```\n{end}'
         reporter = validator.Reporter()
         validator.extract_ledger(text, Path("00.md"), reporter)
         self.assertIn("LED004", issue_codes(reporter))
+
+    def test_json_nesting_scanner_ignores_brackets_inside_strings(self):
+        begin, end = validator.LEDGER_SENTINELS[2]
+        bracket_text = 'escaped quote: " ' + "[{" * (validator.MAX_JSON_NESTING_DEPTH + 1)
+        payload = json.dumps({"schema_version": 2, "x": bracket_text})
+        reporter = validator.Reporter()
+        ledger = validator.extract_ledger(
+            f"{begin}\n```json\n{payload}\n```\n{end}",
+            Path("00.md"),
+            reporter,
+        )
+        self.assertNotIn("LED004", issue_codes(reporter))
+        self.assertEqual(bracket_text, ledger["x"])
 
 
 class FindingContractTests(unittest.TestCase):

@@ -80,7 +80,50 @@ def write_validator(root: Path, exit_code: int) -> Path:
     return path
 
 
+def ledger_text(payload: str, schema: int = 2) -> str:
+    return (
+        f"<!-- BEGIN_ANALYZE_AGENT_LEDGER_V{schema} -->\n"
+        f"```json\n{payload}\n```\n"
+        f"<!-- END_ANALYZE_AGENT_LEDGER_V{schema} -->\n"
+    )
+
+
 class CompareInputContractTests(unittest.TestCase):
+    def test_excessive_json_nesting_is_rejected_before_parsing(self) -> None:
+        checker = load_checker()
+        allowed_arrays_inside_root = checker.MAX_JSON_DEPTH - 1
+        allowed_payload = (
+            '{"schema_version":2,"nested":'
+            + "[" * allowed_arrays_inside_root
+            + "0"
+            + "]" * allowed_arrays_inside_root
+            + "}"
+        )
+        version, _ledger = checker.extract_ledger(ledger_text(allowed_payload))
+        self.assertEqual(2, version)
+
+        arrays_inside_root = checker.MAX_JSON_DEPTH
+        payload = (
+            '{"schema_version":2,"nested":'
+            + "[" * arrays_inside_root
+            + "0"
+            + "]" * arrays_inside_root
+            + "}"
+        )
+        with self.assertRaisesRegex(checker.PackageError, "maximum nesting depth of 256"):
+            checker.extract_ledger(ledger_text(payload))
+
+    def test_json_brackets_inside_strings_do_not_count_as_nesting(self) -> None:
+        checker = load_checker()
+        string_value = ('[{]' * (checker.MAX_JSON_DEPTH * 4)) + '\"quoted\" \\ tail'
+        payload = json.dumps(
+            {"schema_version": 2, "string_value": string_value},
+            ensure_ascii=False,
+        )
+        version, ledger = checker.extract_ledger(ledger_text(payload))
+        self.assertEqual(2, version)
+        self.assertEqual(string_value, ledger["string_value"])
+
     def test_v1_is_accepted_only_as_legacy_architecture_input(self) -> None:
         checker = load_checker()
         with tempfile.TemporaryDirectory() as temp:
