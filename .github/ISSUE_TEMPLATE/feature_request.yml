@@ -1,0 +1,38 @@
+name: Feature request
+description: Propose a backward-compatible capability or a clearly versioned protocol change
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - analyze-agent-project
+        - compare-agent-projects
+        - evidence protocol
+        - A report paradigm
+        - B report paradigm
+        - correctness review
+        - validator or tests
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the Agent-analysis problem, not only a preferred implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Contract and compatibility impact
+      description: Explain effects on Ledger, A/B projection, Validator, Compare, and existing packages.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Example or evidence
+      description: Use synthetic or public material only; do not paste private reports.

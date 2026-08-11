@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent 项目横向对比"
+  short_description: "基于 A/B 证据报告生成 Agent 机制级横向对比"
+  default_prompt: "使用 $compare-agent-projects，消费 $analyze-agent-project 生成并验证的 A/B 报告，对这些 Agent 项目进行机制级横向比较；披露正确性审查状态，不按缺陷数量排名。"

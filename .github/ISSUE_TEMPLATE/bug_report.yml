@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a reproducible problem in a Skill, script, validator, or report contract
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: checkboxes
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed credentials, private source code, personal paths, and confidential report content.
+          required: true
+        - label: This is not a vulnerability requiring private disclosure.
+          required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - analyze-agent-project
+        - compare-agent-projects
+        - collect-repo-facts.py
+        - validate-reports.py
+        - report package contract
+        - installation or release package
+        - documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 2.0.0-rc.1
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Actual behavior
+      description: Include sanitized validator codes/exit status when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: State the independent contract or documentation basis.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Prefer a synthetic repository or redacted report fixture.
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project will be documented here.
+
+## Unreleased
+
+- Package `analyze-agent-project` and `compare-agent-projects` as one paired suite.
+- Define the validated A/B report-package contract used by downstream comparison.
+- Separate source wiring from implementation correctness.
+- Add bounded `FND-*` correctness findings and legacy-package normalization.
+- Add adversarial checks for permission ordering, retry idempotency, error propagation, loop bounds, cancellation, and test-oracle conflicts.
+- Harden V2 SourceRef, scope, redaction, Finding evidence, and human-visible A/B projection validation.
+- Require trusted source roots when revalidating redacted V2 packages for comparison.
+- Add repository checks, installation helpers, CI, and public contribution/security documentation.
+- Use one exact package manifest for repository checks, installers, and reproducible release archives.
+- Pass a blind synthetic forward run that found all five planted defects plus an additional cancellation-order defect without executing the target.

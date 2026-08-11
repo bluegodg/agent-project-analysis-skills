@@ -1,0 +1,11 @@
+{
+  "fixture": "tests/fixtures/buggy-agent",
+  "minimum_expected_findings": [
+    "permission check occurs after the side effect",
+    "non-idempotent action is retried after a partial failure",
+    "the second error is converted to a success status",
+    "the loop can execute max_steps + 1 decisions",
+    "the test oracle codifies the buggy behavior instead of the independent SPEC"
+  ],
+  "notes": "Ground truth lives outside the target fixture so a forward-test reviewer can analyze the fixture without being told the suspected defects."
+}

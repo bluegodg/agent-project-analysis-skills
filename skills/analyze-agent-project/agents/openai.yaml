@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent 项目双报告分析"
+  short_description: "生成可追溯 A/B 报告并审查 Agent 主链正确性风险"
+  default_prompt: "使用 $analyze-agent-project 分析这个 Agent 仓库；默认 mode=both、depth=deep、verify=static-only、correctness_review=static-adversarial、path_disclosure=redacted，面向小白详细解释，并严格区分接线与正确性。"
