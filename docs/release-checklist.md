@@ -34,7 +34,7 @@
 - [x] Replace `OWNER` in `.github/ISSUE_TEMPLATE/config.yml`.
 - [x] Create the public repository with default branch `main`.
 - [x] Push the reviewed initial commit.
-- [ ] Require CI on `main`; disallow force-push and branch deletion.
+- [x] Require CI on `main`; disallow force-push and branch deletion.
 - [x] Keep default Actions token permissions read-only.
 - [x] Enable Issues and Private Vulnerability Reporting.
 - [x] Enable secret scanning/push protection when available.
