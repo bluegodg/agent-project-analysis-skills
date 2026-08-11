@@ -5,6 +5,7 @@ All notable changes to this project will be documented here.
 ## Unreleased
 
 - Make Chinese the default GitHub README, retain a dedicated English README, and lead with the suite's practical value instead of licensing metadata.
+- Improve GitHub SEO/GEO discoverability with explicit product definitions, search-oriented headings, output/use-case mapping, release navigation, and a clear Star call to action.
 - Package `analyze-agent-project` and `compare-agent-projects` as one paired suite.
 - Define the validated A/B report-package contract used by downstream comparison.
 - Separate source wiring from implementation correctness.
