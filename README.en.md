@@ -1,4 +1,4 @@
-# Agent Project Analysis Skills
+# Agent Source Code Analysis & Comparison Skills for Codex
 
 [![CI](https://github.com/bluegodg/agent-project-analysis-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/bluegodg/agent-project-analysis-skills/actions/workflows/ci.yml)
 
@@ -6,9 +6,11 @@
 
 > Turn an unfamiliar Agent codebase into an engineering map you can understand, trace back to source, and compare on equal terms.
 
-The hardest part of reading an Agent project is rarely finding files. It is reconstructing how one input moves through the model, Agent Loop, tools, observations, and state updates; where permissions stop side effects; and how failures terminate or recover. These Skills follow real entry points in a fixed source snapshot and turn those hidden control chains into detailed, readable, verifiable reports.
+`agent-project-analysis-skills` is a Codex Skill suite for Agent source-code analysis, architecture learning, implementation-risk review, and cross-project comparison. Give it a local repository or GitHub URL and it follows real entry points in a fixed source snapshot—through the model, Agent Loop, tools, observations, state updates, permission boundaries, and failure recovery—instead of merely paraphrasing the README.
 
-The suite solves two connected problems: Report A teaches the system, while Report B makes every important mechanism navigable in source. When you study multiple projects, the companion comparison Skill compares the same mechanisms under one evidence contract instead of concatenating READMEs, listing features, or ranking from impressions.
+Report A teaches the system, Report B makes every important mechanism navigable in source, and the `00` Canonical Ledger preserves the evidence needed to check both. When you study multiple projects, the companion Skill compares the same mechanisms under one evidence contract instead of concatenating project descriptions, listing features, or ranking from impressions.
+
+[Download the latest release candidate](https://github.com/bluegodg/agent-project-analysis-skills/releases/tag/v2.0.0-rc.1) · [Install](#install) · [Start analyzing](#use) · [Understand the evidence boundary](#evidence-and-correctness-boundary)
 
 Current release candidate: `2.0.0-rc.1`. Runtime requirements: Python 3.10+ and Git. The Python utilities use only the standard library.
 
@@ -16,6 +18,18 @@ The suite contains two independently installable but contractually connected Ski
 
 - `analyze-agent-project` freezes a source snapshot and produces a canonical evidence ledger, a beginner-oriented cognitive architecture report (A), and a source-level system atlas (B).
 - `compare-agent-projects` consumes validated `both + deep` report packages from the first Skill and produces one mechanism-oriented cross-project comparison.
+
+## What you get from one analysis
+
+| What you need | Output | What it gives you |
+|---|---|---|
+| Understand an unfamiliar Agent project from scratch | Cognitive Architecture Report A | A beginner-friendly explanation of the Agent Loop, tools, context, state, permissions, multi-Agent behavior, and failures |
+| Trace architecture concepts all the way into code | Source System Atlas B | File, symbol, call-chain, state-flow, and precise SourceRef navigation |
+| Check whether each conclusion has evidence | `00-源码取证索引.md` | One canonical ledger for the source snapshot, scope, claims, findings, tests, and verifications |
+| Examine code that is wired but may still be logically wrong | `FND-*` correctness findings | A separation of wiring, runtime evidence, expected behavior, actual behavior, impact, confidence, and limitations |
+| Compare two or more Agent projects | Cross-project comparison report | Evidence-aligned comparison of control, state ownership, failure semantics, benefits, and trade-offs |
+
+If this suite saves you hours of reconstructing an Agent codebase, consider giving the repository a **Star**. It makes the project easy to find again and shows which analysis and comparison capabilities are worth improving next.
 
 ```mermaid
 flowchart LR

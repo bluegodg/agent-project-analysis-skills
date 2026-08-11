@@ -1,4 +1,4 @@
-# Agent 项目分析 Skills
+# Agent 源码分析与横向比较 Skills
 
 [![CI](https://github.com/bluegodg/agent-project-analysis-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/bluegodg/agent-project-analysis-skills/actions/workflows/ci.yml)
 
@@ -6,9 +6,11 @@
 
 > 把陌生的 Agent 代码库，变成你能读懂、能追到源码，也能放在同一尺度下比较的工程地图。
 
-面对一个陌生的 Agent 项目，最难的通常不是“找到代码”，而是弄清楚：一次输入怎样穿过模型、Agent Loop、工具、Observation 和状态更新，权限在哪里拦住副作用，失败之后又如何终止或恢复。这套 Skills 会沿着真实入口和固定源码快照，把隐藏在代码里的控制链整理成详细、清晰、可验证的报告。
+`agent-project-analysis-skills` 是一套面向 Codex 的 Agent 源码分析、架构学习、实现风险审查与多项目横向比较工具。给它一个本地仓库或 GitHub URL，它不会只复述 README，而是沿着真实入口和固定源码快照，追踪模型、Agent Loop、工具、Observation、状态更新、权限边界以及失败恢复，把隐藏在代码里的控制链整理成详细、清晰、可验证的报告。
 
-它同时解决两个问题：先用 A 类报告把系统讲懂，再用 B 类报告把源码找准；当你需要研究多个项目时，配套的横向比较 Skill 会在同一证据口径下比较机制，而不是简单拼接 README、罗列功能或凭印象打分。
+它先用 A 类报告把系统讲懂，再用 B 类报告把源码找准，并用 `00` Canonical Ledger 保存可复核的证据；当你需要研究多个项目时，配套的横向比较 Skill 会在同一证据口径下比较机制，而不是简单拼接项目介绍、罗列功能或凭印象打分。
+
+[下载最新候选版](https://github.com/bluegodg/agent-project-analysis-skills/releases/tag/v2.0.0-rc.1) · [安装](#安装) · [开始分析](#使用) · [理解证据边界](#客观性与正确性边界)
 
 当前候选版本：`2.0.0-rc.1`。运行要求：Python 3.10+ 与 Git；Python 工具仅使用标准库。
 
@@ -16,6 +18,18 @@
 
 - `analyze-agent-project`：固定源码 Snapshot，生成 `00` 证据账本、A 类认知架构报告和 B 类源码系统地图。
 - `compare-agent-projects`：只消费前一个 Skill 生成并验证过的 `both + deep` 标准包，输出一份按机制组织的跨项目深度对比报告。
+
+## 一次分析，你会得到什么？
+
+| 你想解决的问题 | 对应产物 | 它负责什么 |
+|---|---|---|
+| 第一次接触陌生 Agent 项目，想真正看懂它 | A 类认知架构报告 | 用小白也能理解的语言讲清 Agent Loop、工具、上下文、状态、权限、多 Agent 和失败路径 |
+| 已经理解概念，想一路追到源码 | B 类源码系统地图 | 把架构概念映射到文件、符号、调用链、状态流和精确 SourceRef |
+| 想判断报告结论是否有依据 | `00-源码取证索引.md` | 固定 Snapshot、Scope、Claim、Finding、Test 与 Verification，保存唯一事实账本 |
+| 怀疑“代码接上了，但逻辑可能仍有问题” | `FND-*` 正确性发现 | 区分接线、运行证据、预期行为、实际行为、影响、置信度和限制 |
+| 想比较两个或更多 Agent 项目 | 横向比较报告 | 在统一证据口径下比较控制权、状态所有权、失败语义、设计收益与代价 |
+
+如果这套工具帮你少走了源码摸索的弯路，欢迎点一下右上角的 **Star**。这既方便你以后找回来，也能让我知道哪些 Agent 分析与比较能力值得继续完善。
 
 ```mermaid
 flowchart LR
