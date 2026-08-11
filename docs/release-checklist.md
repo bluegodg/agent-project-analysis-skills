@@ -38,6 +38,8 @@
 - [x] Keep default Actions token permissions read-only.
 - [x] Enable Issues and Private Vulnerability Reporting.
 - [x] Enable secret scanning/push protection when available.
-- [ ] Publish `v2.0.0-rc.1` as a draft pre-release first; install its assets on Windows and Linux before promoting a stable release.
+- [x] Publish `v2.0.0-rc.1` as a draft pre-release first, then publish it after the uploaded checksums and package layouts are independently revalidated.
+- [x] Download the published suite asset on Windows, verify `SHA256SUMS.txt`, reject unsafe ZIP paths, and run `quick_validate.py` on both extracted Skill directories.
+- [ ] Install and validate the published assets on Linux before promoting a stable release.
 
 Do not publish the five third-party project reports as release fixtures. They may contain local provenance, third-party source structure, and licensing/confidentiality obligations. Use only synthetic fixtures in this repository.
